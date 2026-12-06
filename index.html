@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Converts Better — Project 2: On-boarder Training Process</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #131c31;
+      --card-hover: #192540;
+      --card-done: #0d1424;
+      --panel: #0f172a;
+      --border: #26334d;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --blue: #3b82f6;
+      --blue-bg: rgba(59, 130, 246, 0.16);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.12);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 16px 44px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.45;
+    }
+    .wrap { max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .topbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pill-brand {
+      background: var(--blue);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+    h1 { margin: 0; font-size: 18px; font-weight: 700; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; font-size: 13px; }
+    .input-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    select, input[type="text"], input[type="date"] {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .btn {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn:hover { border-color: var(--blue); }
+    .btn-primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .btn-mgr { border-color: var(--blue); color: #60a5fa; background: var(--blue-bg); }
+
+    .mgr-panel {
+      background: var(--card);
+      border: 1px solid var(--blue);
+      border-radius: 14px;
+      padding: 15px 16px;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .mgr-panel.open { display: flex; }
+    .mgr-stats-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+    @media (max-width: 860px) { .mgr-stats-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 500px) { .mgr-stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    .stat-tile { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+    .stat-tile.has-items { border-color: rgba(59, 130, 246, 0.65); }
+    .stat-num { font-size: 22px; font-weight: 800; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .stat-lbl { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .mgr-list { display: flex; flex-wrap: wrap; gap: 7px; padding-top: 6px; border-top: 1px solid var(--border); }
+    .mgr-chip { background: var(--panel); border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 5px 10px; font-size: 12px; cursor: pointer; }
+    .mgr-chip:hover { border-color: var(--blue); }
+
+    .quick-links {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+    .link-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .link-pill {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: #60a5fa;
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 12px;
+    }
+    .link-pill:hover { border-color: var(--blue); background: var(--blue-bg); }
+
+    .span-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      background: var(--blue-bg);
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      color: #93c5fd;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .stages-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    @media (max-width: 900px) { .stages-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 540px) { .stages-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .stage-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 116px;
+      transition: all 0.18s ease;
+    }
+    .stage-card.is-complete {
+      background: var(--card-done);
+      border-color: #1c263b;
+      opacity: 0.44;
+    }
+    .stage-card.is-complete:hover { opacity: 0.72; }
+    .stage-card.is-complete .stage-title { text-decoration: line-through; color: var(--muted); }
+
+    .stage-card.is-current {
+      background: #172544;
+      border: 2px solid #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.32), 0 8px 22px rgba(0, 0, 0, 0.45);
+      transform: translateY(-2px);
+    }
+    .stage-card.is-upcoming { opacity: 0.78; }
+    .stage-card.is-upcoming:hover { opacity: 1; background: var(--card-hover); }
+    .stage-card.is-viewing:not(.is-current) { outline: 2px solid var(--muted); opacity: 0.92; }
+
+    .badge-now {
+      background: #3b82f6; color: #fff; font-size: 10px; font-weight: 800;
+      padding: 2px 6px; border-radius: 5px; letter-spacing: 0.03em;
+    }
+    .badge-done { color: #4ade80; font-size: 11px; font-weight: 800; }
+    .badge-up { color: var(--muted); font-size: 11px; font-weight: 600; }
+
+    .stage-top { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 5px; }
+    .stage-title { font-size: 13.5px; font-weight: 700; line-height: 1.28; }
+    .stage-sub { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+    .stage-foot {
+      margin-top: 10px; padding-top: 7px; border-top: 1px solid var(--border);
+      font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; align-items: center;
+    }
+
+    .detail-card {
+      background: var(--card);
+      border: 1px solid rgba(59, 130, 246, 0.65);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .detail-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 14px;
+    }
+    .role-badge { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 6px; }
+    .role-current { background: var(--blue); color: #fff; }
+    .role-done { background: var(--green-bg); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.5); }
+    .role-upcoming { background: var(--panel); color: var(--muted); border: 1px solid var(--border); }
+
+    .detail-body { display: grid; grid-template-columns: 1.8fr 1fr; gap: 18px; }
+    @media (max-width: 760px) { .detail-body { grid-template-columns: 1fr; } }
+
+    .goal-line { font-size: 13px; color: #93c5fd; font-weight: 600; margin-bottom: 10px; }
+    .check-row {
+      display: flex; align-items: flex-start; gap: 9px; padding: 7px 9px;
+      border-radius: 8px; cursor: pointer; font-size: 13.5px; transition: background 0.12s;
+    }
+    .check-row:hover { background: rgba(255,255,255,0.03); }
+    .check-row input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--green); flex-shrink: 0; cursor: pointer; }
+    .check-row.done span { text-decoration: line-through; color: var(--muted); }
+    .inline-link { color: #60a5fa; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+    .inline-link:hover { color: #93c5fd; }
+
+    .side-notes { display: flex; flex-direction: column; gap: 10px; }
+    .alert-box { border-radius: 10px; padding: 11px 12px; font-size: 13px; }
+    .alert-red { background: var(--red-bg); border: 1px solid rgba(239, 68, 68, 0.45); }
+    .alert-green { background: var(--green-bg); border: 1px solid rgba(34, 197, 94, 0.45); }
+    .alert-label { font-weight: 700; margin-bottom: 3px; font-size: 12px; text-transform: uppercase; }
+    .alert-red .alert-label { color: #f87171; }
+    .alert-green .alert-label { color: #4ade80; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <span class="pill-brand">Project 2 · Training</span>
+        <h1>On-boarder Training Process</h1>
+      </div>
+      <div class="controls">
+        <div class="input-group">
+          <label for="trainee-select" style="font-weight:600;color:var(--muted);">Trainee:</label>
+          <select id="trainee-select" onchange="switchTrainee(this.value)"></select>
+          <button class="btn btn-primary" onclick="addTrainee()">+ New Hire</button>
+        </div>
+        <div class="input-group">
+          <label for="start-date" style="font-weight:600;">Start:</label>
+          <input id="start-date" type="date" onchange="updateStartDate(this.value)" />
+        </div>
+        <div class="input-group">
+          <label for="trainer-name" style="font-weight:600;color:var(--muted);">Trainer:</label>
+          <input id="trainer-name" type="text" value="Jimmy" onchange="updateTrainer(this.value)" style="width:86px;" />
+        </div>
+        <button class="btn btn-mgr" onclick="toggleMgr()">📊 Manager Stats</button>
+      </div>
+    </div>
+
+    <!-- Manager Training Stats Panel -->
+    <div id="mgr-panel" class="mgr-panel">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <strong>📊 Manager View — Trainees at Each Training Stage</strong>
+        <span id="mgr-count" style="font-size:12px;color:var(--muted);"></span>
+      </div>
+      <div id="mgr-stats-grid" class="mgr-stats-grid"></div>
+      <div id="mgr-list" class="mgr-list"></div>
+    </div>
+
+    <!-- Training Study Materials Bar -->
+    <div class="quick-links">
+      <span style="font-weight:700;color:var(--muted);">Core Training Links:</span>
+      <div class="link-pills">
+        <a class="link-pill" href="https://jimmyconvertsbetter.github.io/cb-knowledge-base-5c8a2e/" target="_blank">↗ Company-Wide Knowledge Base</a>
+        <a class="link-pill" href="https://jimmyconvertsbetter.github.io/cb-journey-map-9f3a7c/?v=5" target="_blank">↗ Project 1: Onboarding Cockpit</a>
+        <a class="link-pill" href="https://jimmyconvertsbetter.github.io/cb-objections-playbook-7e2c1a/?v=2" target="_blank">↗ Project 3: Objections Playbook</a>
+        <a class="link-pill" href="https://fathom.video/share/1zd9YcjnzuezD9oiseNsZs3tuuxP4fJX" target="_blank">↗ Ray Drury Call #1</a>
+        <a class="link-pill" href="https://fathom.video/share/-Dxz2AXprbrbw-74FJo1Ks27_gR8aPwz" target="_blank">↗ Bright Day Call #1</a>
+        <a class="link-pill" href="https://drive.google.com/file/d/1CSuIhjjyv7HkTMn9lys0_nfCfQLzUI-T/view" target="_blank">↗ Dr. Fisk 'Disaster Call'</a>
+        <a class="link-pill" href="https://drive.google.com/file/d/13DO128zkZ6F6V2XejnoFQg8CrXaIjs8B/view" target="_blank">↗ Ray Drury Sales Pt 1</a>
+        <a class="link-pill" href="https://drive.google.com/file/d/1Li_WXya0wVamRndeoWaPUNMHJNGkOZXd/view" target="_blank">↗ Ray Drury Sales Pt 2</a>
+        <a class="link-pill" href="https://www.loom.com/share/467a8d79d6e64b5d8f161ce53be5e1d0" target="_blank">↗ Sales Pitch Loom</a>
+      </div>
+    </div>
+
+    <div class="span-bar">
+      <span>◄── Stage 1 (New Hire)</span>
+      <span style="text-align:center;">EACH STAGE GREYS OUT ONLY WHEN 100% OF ITS BOXES ARE TICKED</span>
+      <span>Stage 5 (Solo Certified ✓) ──►</span>
+    </div>
+
+    <div id="stages-row" class="stages-grid"></div>
+    <div id="detail-panel" class="detail-card"></div>
+  </div>
+
+  <script>
+    const STAGES = [
+      {
+        num: "1",
+        tag: "Product & Promises",
+        title: "What We Sell & Sales Promises",
+        goal: "Understand what the client bought, how our websites & texts make them money, and what Sales promised.",
+        checklist: [
+          "Read the <a class='inline-link' href='https://jimmyconvertsbetter.github.io/cb-knowledge-base-5c8a2e/' target='_blank' onclick='event.stopPropagation()'>Company-Wide Knowledge Base ↗</a>",
+          "Learn our core product in plain English",
+          "Watch the <a class='inline-link' href='https://www.loom.com/share/467a8d79d6e64b5d8f161ce53be5e1d0' target='_blank' onclick='event.stopPropagation()'>Example Sales Pitch Loom ↗</a> + <a class='inline-link' href='https://drive.google.com/file/d/13DO128zkZ6F6V2XejnoFQg8CrXaIjs8B/view' target='_blank' onclick='event.stopPropagation()'>Ray Drury Sales Call (Part 1) ↗</a> &amp; <a class='inline-link' href='https://drive.google.com/file/d/1Li_WXya0wVamRndeoWaPUNMHJNGkOZXd/view' target='_blank' onclick='event.stopPropagation()'>(Part 2) ↗</a> so you hear the exact promises clients hear before meeting you",
+          "Pass quick verbal Q&A check with Jimmy"
+        ],
+        trap: "",
+        passGate: "Can explain what Converts Better does with zero tech jargon."
+      },
+      {
+        num: "2",
+        tag: "Tools & Cockpit",
+        title: "Cockpit & Daily Screens",
+        goal: "Navigate your Onboarding Cockpit and daily call screens smoothly before ever speaking to a client.",
+        checklist: [
+          "Open <a class='inline-link' href='https://jimmyconvertsbetter.github.io/cb-journey-map-9f3a7c/?v=5' target='_blank' onclick='event.stopPropagation()'>Project 1 (Onboarding Cockpit Dashboard) ↗</a> and study every tick-box across Steps 1 through 6 + the Step 2 Data Collection Sheet",
+          "Tour <a class='inline-link' href='https://diamond.convertsbetterhq.com' target='_blank' onclick='event.stopPropagation()'>Diamond ↗</a> — Calendar &amp; Client Messages",
+          "Tour <a class='inline-link' href='https://onboarding.179.197.93.17.sslip.io/?client=client-18' target='_blank' onclick='event.stopPropagation()'>Onboarding Cockpit ↗</a> — Call Checklist Screen",
+          "Tour <a class='inline-link' href='https://onboarding.convertsbetterhq.com/' target='_blank' onclick='event.stopPropagation()'>Upcoming Onboarding Calls ↗</a>",
+          "Tour <a class='inline-link' href='https://clients.convertsbetter.com/' target='_blank' onclick='event.stopPropagation()'>Client Login Portal ↗</a> (where clients upload their IRS Tax Letter &amp; click 1-Button Domain Connect)"
+        ],
+        trap: "",
+        passGate: "Can navigate Diamond, Onboarding Cockpit, Upcoming Onboarding Calls, and the Client Login Portal smoothly."
+      },
+      {
+        num: "3",
+        tag: "Real Call Study",
+        title: "Good Calls vs. 'The Disaster Call'",
+        goal: "Watch real client calls so low-tech clients, multi-location businesses, and browser bugs never catch you off guard.",
+        checklist: [
+          "Watch <a class='inline-link' href='https://fathom.video/share/1zd9YcjnzuezD9oiseNsZs3tuuxP4fJX' target='_blank' onclick='event.stopPropagation()'>Ray Drury Call #1 ↗</a>: Write a short synopsis of things you found important",
+          "Watch <a class='inline-link' href='https://fathom.video/share/-Dxz2AXprbrbw-74FJo1Ks27_gR8aPwz' target='_blank' onclick='event.stopPropagation()'>Bright Day Call #1 ↗</a>: Write a short synopsis of things you found important",
+          "Study the <a class='inline-link' href='https://drive.google.com/file/d/1CSuIhjjyv7HkTMn9lys0_nfCfQLzUI-T/view' target='_blank' onclick='event.stopPropagation()'>Dr. Brian Fisk 'Disaster Call' ↗</a>: Write a short synopsis of things you found important",
+          "Learn the Clean Call Exit rule: paste clickable welcome@convertsbetter.com in chat, do a 60-second read-back of addresses/ZIPs/prices, and ALWAYS click 'End meeting for all'"
+        ],
+        trap: "",
+        passGate: "Discuss the things you expect to cover on onboarding calls and how you deal with them with Jimmy. Walk through use of the system."
+      },
+      {
+        num: "4",
+        tag: "Roleplay & Testing",
+        title: "Mock Call With Jimmy",
+        goal: "Run a full practice onboarding call and pass client objections on Jimmy before touching a real account.",
+        checklist: [
+          "Run a complete Mock Call #1 on Jimmy (warm intro, safe public prices vs. private discounts, Step 2 Data Collection Sheet, and IRS Tax Letter photo/PDF upload)",
+          "Pass <a class='inline-link' href='https://jimmyconvertsbetter.github.io/cb-objections-playbook-7e2c1a/' target='_blank' onclick='event.stopPropagation()'>Objection Drill (Playbook) ↗</a>: 'I've had my business phone number for 20 years — I don't want a new tracking number!' (keep old number, own new number 100% forever, forwards everywhere)",
+          "Walk cleanly through Google Business Owner access (all locations), kicking out an old agency, adding Google Search Console &amp; asking who holds GoDaddy login"
+        ],
+        trap: "",
+        passGate: "Jimmy signs off on the stage."
+      },
+      {
+        num: "5",
+        tag: "Live Launch",
+        title: "Shadow -> Co-Pilot -> Solo Sign-Off",
+        goal: "Shadow 2 real calls, lead 2 real calls with Jimmy listening in, and earn full Solo Certification.",
+        checklist: [
+          "Shadow 2 live client onboarding calls silently while taking notes and ticking along on the Onboarding Cockpit",
+          "Lead Live Call #1 observing and complete post-call coaching debrief",
+          "Lead Live Call #2 observing + complete post-call coaching debrief",
+          "Receive Final Certification Sign-Off from Jimmy -> Cleared to run Onboarding Calls Solo!"
+        ],
+        trap: "Never skip the tick-box checklist once solo — even pros miss a 2nd office location or GoDaddy question without ticking live.",
+        passGate: "Officially certified by Jimmy as a Solo Converts Better On-boarder!"
+      }
+    ];
+
+    const DEFAULT_TRAINEES = [
+      { id: "hire-1", name: "New Hire #1 (Sample)", trainer: "Jimmy", startDate: "2026-12-06", ticks: { "0-0": true } },
+      { id: "ira", name: "Ira (Sample)", trainer: "Jimmy", startDate: "2026-12-06", ticks: {} }
+    ];
+
+    const STORE_KEY = "cb_project2_training_v8";
+    let state = loadState();
+    let viewIdx = 0;
+    let showMgr = false;
+
+    function loadState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+        if (raw && Array.isArray(raw.trainees) && raw.trainees.length > 0) return raw;
+      } catch (e) {}
+      return {
+        activeId: DEFAULT_TRAINEES[0].id,
+        trainees: JSON.parse(JSON.stringify(DEFAULT_TRAINEES))
+      };
+    }
+
+    function persist() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function getTrainee(id) {
+      return state.trainees.find(t => t.id === (id || state.activeId)) || state.trainees[0];
+    }
+
+    function isStageDone(t, si) {
+      return STAGES[si].checklist.every((_, ci) => !!t.ticks[`${si}-${ci}`]);
+    }
+
+    function getCurrentStage(t) {
+      for (let i = 0; i < STAGES.length; i++) if (!isStageDone(t, i)) return i;
+      return STAGES.length;
+    }
+
+    function switchTrainee(id) {
+      state.activeId = id;
+      const cur = getCurrentStage(getTrainee());
+      viewIdx = cur < STAGES.length ? cur : STAGES.length - 1;
+      persist();
+      render();
+    }
+
+    function addTrainee() {
+      const name = prompt("Enter new On-boarder trainee's name:");
+      if (!name || !name.trim()) return;
+      const id = "t-" + Date.now();
+      state.trainees.unshift({
+        id,
+        name: name.trim(),
+        trainer: "Jimmy",
+        startDate: new Date().toISOString().slice(0, 10),
+        ticks: {}
+      });
+      switchTrainee(id);
+    }
+
+    function updateStartDate(v) { getTrainee().startDate = v; persist(); render(); }
+    function updateTrainer(v) { getTrainee().trainer = v; persist(); render(); }
+
+    function toggleMgr() {
+      showMgr = !showMgr;
+      document.getElementById("mgr-panel").classList.toggle("open", showMgr);
+      render();
+    }
+
+    function selectStage(i) { viewIdx = i; render(); }
+
+    function toggleTick(k) {
+      const t = getTrainee();
+      const prev = getCurrentStage(t);
+      t.ticks[k] = !t.ticks[k];
+      const next = getCurrentStage(t);
+      if (next !== prev && next < STAGES.length) viewIdx = next;
+      persist();
+      render();
+    }
+
+    function render() {
+      const t = getTrainee();
+      const curStage = getCurrentStage(t);
+
+      document.getElementById("trainee-select").innerHTML = state.trainees.map(tr => {
+        const s = getCurrentStage(tr);
+        const tag = s === STAGES.length ? "✓ Certified Solo" : `Active: Stage ${s + 1}`;
+        return `<option value="${tr.id}" ${tr.id === t.id ? "selected" : ""}>${tr.name} (${tag})</option>`;
+      }).join("");
+
+      document.getElementById("start-date").value = t.startDate || "";
+      document.getElementById("trainer-name").value = t.trainer || "Jimmy";
+
+      if (showMgr) {
+        const counts = [0, 0, 0, 0, 0, 0];
+        state.trainees.forEach(tr => counts[getCurrentStage(tr)]++);
+        document.getElementById("mgr-count").textContent = `${state.trainees.length} Trainees Tracked`;
+        const labels = ["Stage 1 · Product", "Stage 2 · Cockpit", "Stage 3 · Call Study", "Stage 4 · Mock Calls", "Stage 5 · Co-Pilot", "✓ Certified Solo"];
+        document.getElementById("mgr-stats-grid").innerHTML = labels.map((lbl, i) => `
+          <div class="stat-tile ${counts[i] > 0 ? "has-items" : ""}">
+            <div class="stat-num" style="color:${counts[i] > 0 ? (i === 5 ? "#4ade80" : "#60a5fa") : "var(--muted)"};">${counts[i]}</div>
+            <div class="stat-lbl">${lbl}</div>
+          </div>
+        `).join("");
+
+        document.getElementById("mgr-list").innerHTML = state.trainees.map(tr => {
+          const s = getCurrentStage(tr);
+          const lbl = s === STAGES.length ? "✓ Certified Solo" : `▶ Stage ${s + 1}: ${STAGES[s].title}`;
+          return `<button class="mgr-chip" onclick="switchTrainee('${tr.id}')"><strong>${tr.name}</strong> — <span style="color:#60a5fa;">${lbl}</span></button>`;
+        }).join("");
+      }
+
+      document.getElementById("stages-row").innerHTML = STAGES.map((s, idx) => {
+        const done = isStageDone(t, idx);
+        const isCur = idx === curStage;
+        const isView = idx === viewIdx;
+        const doneCnt = s.checklist.filter((_, ci) => !!t.ticks[`${idx}-${ci}`]).length;
+
+        const stateCls = done ? "is-complete" : isCur ? "is-current" : "is-upcoming";
+        const viewCls = isView ? "is-viewing" : "";
+        const topBadge = done
+          ? `<span class="badge-done">✓ DONE</span>`
+          : isCur
+          ? `<span class="badge-now">▶ CURRENT</span>`
+          : `<span class="badge-up">Up Next</span>`;
+
+        return `
+          <button onclick="selectStage(${idx})" class="stage-card ${stateCls} ${viewCls}">
+            <div>
+              <div class="stage-top">
+                <span>Stage ${s.num}</span>
+                ${topBadge}
+              </div>
+              <div class="stage-title">${s.title}</div>
+              <div class="stage-sub">${s.tag}</div>
+            </div>
+            <div class="stage-foot">
+              <span>Checklist</span>
+              <span style="font-weight:800;color:${done ? "#4ade80" : isCur ? "#60a5fa" : "var(--muted)"};">${doneCnt}/${s.checklist.length}</span>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      const s = STAGES[viewIdx];
+      const done = isStageDone(t, viewIdx);
+      const isCur = viewIdx === curStage;
+      const doneCnt = s.checklist.filter((_, ci) => !!t.ticks[`${viewIdx}-${ci}`]).length;
+      const left = s.checklist.length - doneCnt;
+
+      const badgeHtml = done
+        ? `<span class="role-badge role-done">✓ STAGE ${s.num} COMPLETE (GREYED OUT)</span>`
+        : isCur
+        ? `<span class="role-badge role-current">▶ CURRENT TRAINING STAGE · Stage ${s.num}</span>`
+        : `<span class="role-badge role-upcoming">UPCOMING · Stage ${s.num}</span>`;
+
+      document.getElementById("detail-panel").innerHTML = `
+        <div class="detail-head">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            ${badgeHtml}
+            <strong style="font-size:16px;">${s.title}</strong>
+          </div>
+          <span style="font-size:12px;font-weight:700;color:${done ? "#4ade80" : "#fbbf24"};">
+            ${done ? `All ${s.checklist.length}/${s.checklist.length} ticked ✓` : `${left} unticked item${left > 1 ? "s" : ""} keeping Stage ${s.num} open`}
+          </span>
+        </div>
+        <div class="detail-body">
+          <div>
+            <div class="goal-line">Stage ${s.num} Goal: ${s.goal}</div>
+            ${s.checklist.map((item, i) => {
+              const k = `${viewIdx}-${i}`;
+              const ck = !!t.ticks[k];
+              return `
+                <label class="check-row ${ck ? "done" : ""}">
+                  <input type="checkbox" ${ck ? "checked" : ""} onchange="toggleTick('${k}')" />
+                  <span>${item}</span>
+                </label>
+              `;
+            }).join("")}
+          </div>
+          <div class="side-notes">
+            ${s.trap ? `
+              <div class="alert-box alert-red">
+                <div class="alert-label">Real-Call Trap to Watch For</div>
+                <div>${s.trap}</div>
+              </div>
+            ` : ""}
+            <div class="alert-box alert-green">
+              <div class="alert-label">Stage ${s.num} Sign-Off Gate (With Jimmy)</div>
+              <div>${s.passGate}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    switchTrainee(state.activeId);
+  </script>
+</body>
+</html>
