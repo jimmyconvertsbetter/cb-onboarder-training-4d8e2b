@@ -27,13 +27,173 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 20px 16px 44px;
+      padding: 20px 16px 48px;
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.45;
+      line-height: 1.5;
     }
     .wrap { max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+
+    /* Cover Page Styles */
+    .cover-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .cover-hero {
+      background: linear-gradient(135deg, #131c31 0%, #172544 100%);
+      border: 1px solid rgba(59, 130, 246, 0.55);
+      border-radius: 16px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cover-hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .cover-title { margin: 2px 0 0; font-size: 23px; font-weight: 800; line-height: 1.25; }
+    .cover-sub { margin: 0; font-size: 14px; color: #cbd5e1; }
+    .cover-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .cover-sec-head {
+      font-size: 16px;
+      font-weight: 800;
+      color: #93c5fd;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cover-p { margin: 0; font-size: 14.5px; color: #e2e8f0; line-height: 1.6; }
+    .clocks-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 720px) { .clocks-grid { grid-template-columns: 1fr; } }
+    .clock-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 15px;
+      font-size: 13.5px;
+      color: #e2e8f0;
+    }
+    .clock-card.amber { border-left: 4px solid var(--amber); }
+    .clock-card.green { border-left: 4px solid var(--green); }
+    .clock-card-title { font-size: 14px; font-weight: 800; margin-bottom: 5px; }
+    .clock-card.amber .clock-card-title { color: #fbbf24; }
+    .clock-card.green .clock-card-title { color: #4ade80; }
+
+    .steps-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 820px) { .steps-list { grid-template-columns: 1fr; } }
+    .step-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--blue);
+      border-radius: 12px;
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .step-box-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .step-num-pill {
+      background: var(--blue-bg);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+    .step-when { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+    .step-box-title { font-size: 14.5px; font-weight: 800; color: #f8fafc; }
+    .step-box-body { font-size: 13.5px; color: #cbd5e1; line-height: 1.52; }
+
+    .cover-cta-card {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.14) 0%, rgba(19, 28, 49, 0.96) 100%);
+      border: 1.5px solid rgba(34, 197, 94, 0.55);
+      border-radius: 15px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .cover-bottom-line {
+      font-size: 14.5px;
+      color: #f1f5f9;
+      margin: 0;
+    }
+    .cover-confirm-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .cover-check-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #f8fafc;
+      cursor: pointer;
+    }
+    .cover-check-label input {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--green);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .btn-enter-training {
+      background: var(--green);
+      border: 1px solid #16a34a;
+      color: #052e16;
+      border-radius: 10px;
+      padding: 11px 20px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      box-shadow: 0 4px 16px rgba(34, 197, 94, 0.28);
+    }
+    .btn-enter-training:hover {
+      background: #4ade80;
+      transform: translateY(-1px);
+    }
+
+    /* Main Training Page Styles */
     .topbar {
       background: var(--card);
       border: 1px solid var(--border);
@@ -86,6 +246,7 @@
     .btn:hover { border-color: var(--blue); }
     .btn-primary { background: var(--blue); border-color: var(--blue); color: #fff; }
     .btn-mgr { border-color: var(--blue); color: #60a5fa; background: var(--blue-bg); }
+    .btn-cover { border-color: rgba(34, 197, 94, 0.5); color: #4ade80; background: var(--green-bg); }
 
     .mgr-panel {
       background: var(--card);
@@ -234,16 +395,138 @@
     .alert-label { font-weight: 700; margin-bottom: 3px; font-size: 12px; text-transform: uppercase; }
     .alert-red .alert-label { color: #f87171; }
     .alert-green .alert-label { color: #4ade80; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="wrap">
+
+  <!-- ==================== COVER PAGE (READ FIRST) ==================== -->
+  <div id="cover-view" class="cover-wrap">
+    <div class="cover-hero">
+      <div class="cover-hero-top">
+        <span class="pill-brand">Academy · Start Here</span>
+        <span style="font-size:12px;font-weight:700;color:#93c5fd;">Step 0 · Read Before Starting Training</span>
+      </div>
+      <h1 class="cover-title">Welcome to Converts Better — Your Job as an On-boarder, Simply Explained</h1>
+      <p class="cover-sub">Read this 2-minute plain-English overview of what we do, the two 30-day clocks you protect, and your 6 high-level steps on every client. Click <strong>"I Have Read This"</strong> at the bottom to open your Training Page.</p>
+    </div>
+
+    <!-- 1. The Big Picture -->
+    <div class="cover-section">
+      <h2 class="cover-sec-head">1. What We Do &amp; Your Role (The Big Picture)</h2>
+      <p class="cover-p">
+        At <strong>Converts Better</strong>, we help real local businesses (like auto shops, dentists, chiropractors, spas, contractors, and tax firms) get found at the top of Google, Google Maps, and AI tools like ChatGPT, and turn visitors into paying customers using fast websites and instant human-style text follow-ups. We only take on <strong>one business per industry in each area</strong>.
+      </p>
+      <p class="cover-p">
+        Once Sales signs a new client, <strong>you own that client's entire first 30 days</strong>. You don't have to code or build websites (our systems and SEO team do that behind the scenes). Your job is to be their calm, organized guide from Day 1 setup, through launching their new website, all the way to handing a happy, confident client over to our Customer Support team on Day 30.
+      </p>
+    </div>
+
+    <!-- 2. The Two 30-Day Clocks -->
+    <div class="cover-section">
+      <h2 class="cover-sec-head">2. The Two 30-Day Clocks You're Protecting</h2>
+      <div class="clocks-grid">
+        <div class="clock-card amber">
+          <div class="clock-card-title">⏱ Clock 1 — Their 30-Day Money-Back Guarantee</div>
+          <div>Starts the day Sales signs them, which means every wasted day waiting on paperwork or a domain login eats directly into our 30 days to show them wins.</div>
+        </div>
+        <div class="clock-card green">
+          <div class="clock-card-title">💳 Clock 2 — Their Monthly Billing</div>
+          <div>Stays completely paused at <strong>$0/month</strong> while we build, and only starts the day their new website actually goes live.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. The 6 High-Level Steps -->
+    <div class="cover-section">
+      <h2 class="cover-sec-head">3. Your 6 High-Level Steps on Every Client</h2>
+      <div class="steps-list">
+        <div class="step-box">
+          <div class="step-box-top">
+            <span class="step-num-pill">Step 1</span>
+            <span class="step-when">Before Call #1</span>
+          </div>
+          <div class="step-box-title">Pre-Call Check</div>
+          <div class="step-box-body">Before joining Call #1, do a 2-minute check in your <strong>Onboarding Cockpit</strong>: confirm their contract is signed, their card is on file, and their local Growth Plan scanned the right city.</div>
+        </div>
+
+        <div class="step-box">
+          <div class="step-box-top">
+            <span class="step-num-pill">Step 2</span>
+            <span class="step-when">Day 1 · Call #1</span>
+          </div>
+          <div class="step-box-title">Kickoff &amp; Setup</div>
+          <div class="step-box-body">Run a friendly kickoff call walking through your Cockpit checklist: show their local Growth Plan, confirm services, target towns &amp; website prices, get a photo/PDF of their <strong>IRS tax letter</strong> (legally required by US phone networks before turning on business texting), get <code>welcome@convertsbetter.com</code> added to their Google Business Profile while removing old agencies (<strong>we never ask for personal passwords</strong>), check who holds their domain login (like GoDaddy), and book Call #2 for next week.</div>
+        </div>
+
+        <div class="step-box">
+          <div class="step-box-top">
+            <span class="step-num-pill">Step 3</span>
+            <span class="step-when">Days 1–5</span>
+          </div>
+          <div class="step-box-title">Website Build &amp; Chasing</div>
+          <div class="step-box-body">While our tech and SEO team build and quality-check the website and phone networks approve their texting number, <strong>you keep momentum moving</strong>: chase up their IRS tax letter if they didn't have it on Call #1, send and chase the <strong>two 60-second phone video scripts</strong> we write for them, and remind them to have their GoDaddy/domain login ready for Call #2.</div>
+        </div>
+
+        <div class="step-box">
+          <div class="step-box-top">
+            <span class="step-num-pill">Step 4</span>
+            <span class="step-when">End of Week 1 · Call #2</span>
+          </div>
+          <div class="step-box-title">Show the Finished Website</div>
+          <div class="step-box-body">Once our Head of SEO (<code>Rod</code>) approves the site, walk the client through their finished website and 1-click Google Review button. Keep friendly control: we allow at most <strong>one small round of tweaks</strong> (like brand colors or fixing a factual detail), never a custom redesign. If they love it as-is and texting is approved, launch right then and there; otherwise book a quick Call #3.</div>
+        </div>
+
+        <div class="step-box">
+          <div class="step-box-top">
+            <span class="step-num-pill">Step 5</span>
+            <span class="step-when">Call #2 or Call #3</span>
+          </div>
+          <div class="step-box-title">Go Live (Connect Their Domain)</div>
+          <div class="step-box-body">Reassure them their company email won't skip a beat and help them click the <strong>1-Button Domain Connect</strong> inside their Client Portal (<code>clients.convertsbetter.com</code>) or log into GoDaddy on screen share. Their new site goes live, instant lead texting switches on, and monthly billing begins.</div>
+        </div>
+
+        <div class="step-box">
+          <div class="step-box-top">
+            <span class="step-num-pill">Step 6</span>
+            <span class="step-when">Days 10–30</span>
+          </div>
+          <div class="step-box-title">Active 30-Day Care &amp; Day-30 Handoff</div>
+          <div class="step-box-body">Keep regular check-ins inside <strong>Client Portal Chat</strong> so they never feel left in the dark. Point out visible wins (pages showing up on Google, new Google reviews landing, and incoming leads—making sure they actively acknowledge leads coming in!), finish chasing their two 60-second videos if still pending, and on <strong>Day 30</strong> give them a warm introduction to <strong>Hailie's Customer Support team</strong>.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Bottom Line & Confirmation Button -->
+    <div class="cover-cta-card">
+      <div>
+        <strong style="color:#4ade80;font-size:13px;text-transform:uppercase;letter-spacing:0.04em;">4. The Bottom Line</strong>
+        <p class="cover-bottom-line" style="margin-top:4px;">
+          Follow every tick-box on your Cockpit, never let a client stall on their tax letter or domain login, keep them feeling looked after in Portal Chat, and get them to Day 30 live, getting leads, and happy.
+        </p>
+      </div>
+
+      <div class="cover-confirm-row">
+        <label class="cover-check-label">
+          <input id="cover-read-check" type="checkbox" onchange="onCoverCheckChange(this.checked)" />
+          <span>I have read this overview and understand my role &amp; the 6 high-level steps</span>
+        </label>
+        <button id="cover-continue-btn" class="btn-enter-training" onclick="confirmCoverAndEnter()">
+          ✓ I Have Read This — Go to My Training Page →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN 5-STAGE TRAINING PAGE ==================== -->
+  <div id="training-view" class="wrap hidden">
     <div class="topbar">
       <div class="brand">
         <span class="pill-brand">Academy · Training</span>
         <h1>On-boarder Training Process</h1>
       </div>
       <div class="controls">
+        <button class="btn btn-cover" onclick="openCoverPage()">📖 Role Overview (Cover Page)</button>
         <div class="input-group">
           <label for="trainee-select" style="font-weight:600;color:var(--muted);">Trainee:</label>
           <select id="trainee-select" onchange="switchTrainee(this.value)"></select>
@@ -278,7 +561,7 @@
         <a class="link-pill" href="https://jimmyconvertsbetter.github.io/cb-knowledge-base-5c8a2e/?v=9" target="_blank">↗ Company-Wide Knowledge Base</a>
         <a class="link-pill" href="https://showcase.convertsbetterhq.com/" target="_blank">↗ Website Showcase</a>
         <a class="link-pill" href="https://jimmyconvertsbetter.github.io/cb-journey-map-9f3a7c/?v=6" target="_blank">↗ Onboarding Process</a>
-        <a class="link-pill" href="https://jimmyconvertsbetter.github.io/cb-objections-playbook-7e2c1a/?v=4" target="_blank">↗ Scripts (Objections Playbook)</a>
+        <a class="link-pill" href="https://jimmyconvertsbetter.github.io/cb-objections-playbook-7e2c1a/?v=5" target="_blank">↗ Scripts (Objections Playbook)</a>
         <a class="link-pill" href="https://fathom.video/share/1zd9YcjnzuezD9oiseNsZs3tuuxP4fJX" target="_blank">↗ Ray Drury Call #1</a>
         <a class="link-pill" href="https://fathom.video/share/-Dxz2AXprbrbw-74FJo1Ks27_gR8aPwz" target="_blank">↗ Bright Day Call #1</a>
         <a class="link-pill" href="https://drive.google.com/file/d/1CSuIhjjyv7HkTMn9lys0_nfCfQLzUI-T/view" target="_blank">↗ Dr. Fisk 'Disaster Call'</a>
@@ -356,7 +639,7 @@
         goal: "Run a full practice onboarding call and pass client objections on Jimmy before touching a real account.",
         checklist: [
           "Run a complete Mock Call #1 on Jimmy (pre-call 4-tile &amp; Growth Plan city check, single-tab screen share, warm intro, safe public prices vs. private discounts, Step 2 Data Collection Sheet, and IRS Tax Letter photo/PDF upload)",
-          "Pass <a class='inline-link' href='https://jimmyconvertsbetter.github.io/cb-objections-playbook-7e2c1a/?v=4' target='_blank' onclick='event.stopPropagation()'>Objection Drill (Scripts Playbook) ↗</a>: 'I've had my business phone number for 20 years — I don't want a new tracking number!' (plus review removal, 90-day review edit trick, 80% capacity Maintenance Mode, pricing tables &amp; camera-shy video questions)",
+          "Pass <a class='inline-link' href='https://jimmyconvertsbetter.github.io/cb-objections-playbook-7e2c1a/?v=5' target='_blank' onclick='event.stopPropagation()'>Objection Drill (Scripts Playbook) ↗</a>: 'I've had my business phone number for 20 years — I don't want a new tracking number!' (plus review removal, 90-day review edit trick, 80% capacity Maintenance Mode, pricing tables &amp; camera-shy video questions)",
           "Walk cleanly through Google Business Owner access first on all locations (Manager fallback only if client strongly pushes back on security), kicking out an old agency, checking Google Search Console &amp; asking who holds GoDaddy login"
         ],
         trap: "",
@@ -379,14 +662,15 @@
     ];
 
     const DEFAULT_TRAINEES = [
-      { id: "hire-1", name: "New Hire #1 (Sample)", trainer: "Jimmy", startDate: "2026-12-06", ticks: { "0-0": true } },
-      { id: "ira", name: "Ira (Sample)", trainer: "Jimmy", startDate: "2026-12-06", ticks: {} }
+      { id: "hire-1", name: "New Hire #1 (Sample)", trainer: "Jimmy", startDate: "2026-12-13", coverRead: false, ticks: { "0-0": true } },
+      { id: "ira", name: "Ira (Sample)", trainer: "Jimmy", startDate: "2026-12-13", coverRead: false, ticks: {} }
     ];
 
-    const STORE_KEY = "cb_project2_training_v11";
+    const STORE_KEY = "cb_project2_training_v12";
     let state = loadState();
     let viewIdx = 0;
     let showMgr = false;
+    let showingCover = !getTrainee().coverRead;
 
     function loadState() {
       try {
@@ -416,10 +700,55 @@
       return STAGES.length;
     }
 
+    function openCoverPage() {
+      showingCover = true;
+      renderViewMode();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function onCoverCheckChange(checked) {
+      const t = getTrainee();
+      t.coverRead = checked;
+      persist();
+    }
+
+    function confirmCoverAndEnter() {
+      const t = getTrainee();
+      t.coverRead = true;
+      document.getElementById("cover-read-check").checked = true;
+      showingCover = false;
+      persist();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderViewMode() {
+      const t = getTrainee();
+      const coverEl = document.getElementById("cover-view");
+      const trainEl = document.getElementById("training-view");
+      const checkEl = document.getElementById("cover-read-check");
+      const btnEl = document.getElementById("cover-continue-btn");
+
+      checkEl.checked = !!t.coverRead;
+      btnEl.textContent = t.coverRead
+        ? "✓ Back to My Training Page →"
+        : "✓ I Have Read This — Go to My Training Page →";
+
+      if (showingCover) {
+        coverEl.classList.remove("hidden");
+        trainEl.classList.add("hidden");
+      } else {
+        coverEl.classList.add("hidden");
+        trainEl.classList.remove("hidden");
+      }
+    }
+
     function switchTrainee(id) {
       state.activeId = id;
-      const cur = getCurrentStage(getTrainee());
+      const t = getTrainee();
+      const cur = getCurrentStage(t);
       viewIdx = cur < STAGES.length ? cur : STAGES.length - 1;
+      showingCover = !t.coverRead;
       persist();
       render();
     }
@@ -433,9 +762,11 @@
         name: name.trim(),
         trainer: "Jimmy",
         startDate: new Date().toISOString().slice(0, 10),
+        coverRead: false,
         ticks: {}
       });
       switchTrainee(id);
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function updateStartDate(v) { getTrainee().startDate = v; persist(); render(); }
@@ -460,6 +791,7 @@
     }
 
     function render() {
+      renderViewMode();
       const t = getTrainee();
       const curStage = getCurrentStage(t);
 
